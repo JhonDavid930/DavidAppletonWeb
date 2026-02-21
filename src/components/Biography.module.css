@@ -1,0 +1,151 @@
+.bioSection {
+    background-color: var(--color-black);
+    position: relative;
+}
+
+.header {
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sectionTitle {
+    color: var(--color-white);
+    text-transform: uppercase;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-align: center;
+}
+
+.titleUnderline {
+    height: 2px;
+    width: 60px;
+    background-color: var(--color-gold);
+    margin-top: var(--spacing-sm);
+}
+
+.contentGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+@media (min-width: 900px) {
+    .contentGrid {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+    }
+}
+
+.narrative p {
+    margin-bottom: var(--spacing-sm);
+    font-size: 1.125rem;
+    color: var(--color-gray-light);
+}
+
+.narrative .lead {
+    font-size: 1.25rem;
+    color: var(--color-white);
+    font-weight: 500;
+}
+
+.dualityBox {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
+    border: 1px solid rgba(191, 109, 0, 0.3);
+    padding: var(--spacing-md);
+    border-radius: 4px;
+}
+
+.iconRow {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-gold);
+}
+
+.dualityBox h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-gold-alt);
+}
+
+.quote {
+    margin-top: 1.5rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--color-gold);
+    font-style: italic;
+    color: var(--color-white);
+    opacity: 0.9;
+}
+
+/* Timeline */
+.timeline {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    position: relative;
+}
+
+@media (min-width: 768px) {
+    .timeline {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        top: 24px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.1);
+        z-index: 0;
+    }
+}
+
+.timelineItem {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .timelineItem {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.timelineDot {
+    width: 48px;
+    height: 48px;
+    background-color: var(--color-black);
+    border: 1px solid var(--color-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-gold);
+    flex-shrink: 0;
+}
+
+.timelineContent {
+    padding-top: 0.5rem;
+}
+
+.year {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--color-white);
+    margin-bottom: 0.5rem;
+}
+
+.timelineContent p {
+    color: var(--color-gray-light);
+    font-size: 0.875rem;
+}

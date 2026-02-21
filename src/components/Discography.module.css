@@ -1,0 +1,176 @@
+.discoSection {
+    background-color: var(--color-black);
+    padding-top: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl);
+}
+
+.header {
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sectionTitle {
+    color: var(--color-white);
+    text-transform: uppercase;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-align: center;
+}
+
+.titleUnderline {
+    height: 2px;
+    width: 60px;
+    background-color: var(--color-gold);
+    margin-top: var(--spacing-sm);
+}
+
+.albumGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+@media (min-width: 768px) {
+    .albumGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.albumCard {
+    display: flex;
+    flex-direction: column;
+    background: rgba(26, 26, 26, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform var(--transition-fast), border-color var(--transition-fast);
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.albumCard:hover {
+    transform: translateY(-5px);
+    border-color: rgba(191, 109, 0, 0.3);
+}
+
+.highlighted {
+    grid-column: 1 / -1;
+    border: 1px solid var(--color-gold);
+    background: linear-gradient(135deg, rgba(191, 109, 0, 0.1) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+@media (min-width: 768px) {
+    .highlighted {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.coverPlaceholder {
+    aspect-ratio: 1/1;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (min-width: 768px) {
+    .highlighted .coverPlaceholder {
+        width: 400px;
+        height: 400px;
+        flex-shrink: 0;
+    }
+}
+
+.playOverlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    color: var(--color-white);
+}
+
+.albumCard:hover .playOverlay {
+    opacity: 1;
+}
+
+.albumInfo {
+    padding: var(--spacing-md);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.albumYear {
+    font-family: var(--font-primary);
+    color: var(--color-gold);
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.albumTitle {
+    color: var(--color-white);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    margin-bottom: 1rem;
+}
+
+.albumDesc {
+    color: var(--color-gray-light);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.listenLink {
+    margin-top: auto;
+    align-self: flex-start;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+}
+
+.singlesMarquee {
+    width: 100%;
+    overflow: hidden;
+    background: var(--color-gold-dark);
+    padding: 1rem 0;
+    margin-left: calc(-50vw + 50%);
+    width: 100vw;
+    white-space: nowrap;
+}
+
+.marqueeTrack {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+    color: var(--color-black);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+}
+
+.singleItem {
+    margin: 0 1rem;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
